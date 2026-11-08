@@ -9,62 +9,46 @@
 <body>
 
     <header class="navbar catalogo-nav">
-        <a href="cocina.html" class="btn-back" title="Volver a Dormitorio">←</a>
-        
-        <a href="index.html" class="logo-link">
+        <a href="comedor.html" class="btn-back" title="Volver a Comedor">←</a>
+        <a href="inicio.html" class="logo-link">
             <div class="logo">
-                <span class="text-blue">A</span>
-                <span class="text-blue">M</span>
-                <span class="text-blue">O</span>
-                <span class="text-red">B</span>
-                <span class="text-red">L</span>
-                <span class="text-blue">A</span>
-                <span class="text-blue">R</span>
-                <span class="text-blue">T</span>
-                <span class="text-blue">E</span>
+                <span class="text-blue">A</span><span class="text-blue">M</span><span class="text-blue">O</span><span class="text-red">B</span><span class="text-red">L</span><span class="text-blue">A</span><span class="text-blue">R</span><span class="text-blue">T</span><span class="text-blue">E</span>
             </div>
         </a>
     </header>
 
     <main class="main-container">
         <section class="product-detail-header">
-            <p class="product-detail-title">Comedor compacto Nordico</p>
+            <p class="product-detail-title">Silla de comedor tapizada</p>
         </section>
 
         <section class="product-main-card">
             <div class="product-main-image-wrapper">
-                <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85" alt="Vista del producto" />
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85" alt="Vista del producto" />
             </div>
         </section>
 
-       <section class="product-specs">
-    <p><strong>Dimensiones:</strong> Mesa: 80cm x 80cm x 75cm | Sillas: 45cm x 45cm x 82cm</p>
-    <p><strong>Materiales:</strong> Patas en madera de pino / Superficie lacada mate de alta resistencia</p>
-    <p><strong>Descripción:</strong> Conjunto de comedor escandinavo compacto, ideal para espacios reducidos, desayunadores o cocinas con concepto abierto.</p>
-    <br>
-    <p class="specs-price"><strong>Precio:</strong> $ 650.000</p>
-</section>
+        <section class="product-specs">
+            <p><strong>Dimensiones:</strong> 45cm x 50cm x 90cm</p>
+            <p><strong>Materiales:</strong> Estructura de madera / Tela tapizada acolchada</p>
+            <p><strong>Descripción:</strong> Silla ergonómica para comedor con respaldo cómodo y diseño contemporáneo.</p>
+            <br>
+            <p class="specs-price"><strong>Precio:</strong> $ 180.000</p>
+        </section>
 
-<section class="product-actions-section">
-    <div class="product-actions-grid">
-        <a href="visualizador3d.html" class="product-card card-action-btn">
-            <div class="action-icon-wrapper">
-                <span class="action-emoji">🧊</span>
+        <section class="product-actions-section">
+            <div class="product-actions-grid">
+                <a href="visualizador3d.html" class="product-card card-action-btn">
+                    <div class="action-icon-wrapper"><span class="action-emoji">🧊</span></div>
+                    <p>Pasar a vista 3D</p>
+                </a>
+                <a href="carrito.html" class="product-card card-action-btn" onclick="addProductToCart('Silla de comedor tapizada', 180000, 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85', event)">
+                    <div class="action-icon-wrapper"><span class="action-emoji">🛒</span></div>
+                    <p>Agregar al carrito</p>
+                </a>
             </div>
-            <p>Pasar a vista 3D</p>
-        </a>
-
-        <a href="carrito.html" class="product-card card-action-btn" onclick="addProductToCart('Comedor compacto Nórdico', 650000, 'https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85', event)">
-            <div class="action-icon-wrapper">
-                <span class="action-emoji">🛒</span>
-            </div>
-            <p>Agregar al carrito</p>
-        </a>
-    </div>
-</section>
+        </section>
     </main>
-
-    <!-- JS exclusivo para la funcionalidad de compra -->
     <script src="script.js"></script>
 </body>
 </html>

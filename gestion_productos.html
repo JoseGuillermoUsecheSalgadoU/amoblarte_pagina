@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoblarte - Gestión de Productos</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Contenedor principal adaptable */
+        .management-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .management-subtitle {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .management-section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+
+        /* Tarjeta de Última publicación */
+        .last-pub-card {
+            background-color: rgba(235, 218, 218, 0.6);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .last-pub-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .pub-image-box {
+            background-color: #7b9edb;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            color: #fff;
+            padding-bottom: 10px;
+            width: 40%;
+            flex-shrink: 0;
+        }
+
+        .pub-image-box img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pub-image-box p {
+            padding: 10px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .pub-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #222;
+            width: 60%;
+        }
+
+        /* Secciones de Formulario (Agregar y Previsualización) */
+        .form-section-box {
+            background-color: rgba(235, 218, 218, 0.6);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-grid-layout {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .form-column-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 40%;
+            flex-shrink: 0;
+        }
+
+        .upload-box-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #554848;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+        }
+
+        .form-column-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 60%;
+        }
+
+        .form-fields-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-row-line {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.95rem;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .input-row-line span {
+            margin-bottom: 3px;
+        }
+
+        .input-row-line input {
+            border: none;
+            border-bottom: 1.5px solid #333;
+            background: transparent;
+            padding: 4px 0;
+            outline: none;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .btn-action-form {
+            background-color: #e2cbcd;
+            border: none;
+            border-radius: 20px;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: background-color 0.2s;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-action-form:hover {
+            background-color: #d0b4b7;
+        }
+
+        /* Tabla de Edición */
+        .edit-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .edit-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .edit-table th, .edit-table td {
+            border: 1.5px solid #8fa4d0;
+            padding: 10px 8px;
+            font-size: 0.9rem;
+            color: #222;
+        }
+
+        .edit-table th {
+            background-color: rgba(143, 164, 208, 0.3);
+            font-weight: bold;
+        }
+
+        .edit-table td {
+            background-color: rgba(235, 218, 218, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar catalogo-nav">
+        <a href="panel_control.html" class="btn-back" title="Volver al Panel de Control">←</a>
+        
+        <a href="panel_control.html" class="logo-link">
+            <div class="logo">
+                <span class="text-blue">A</span>
+                <span class="text-blue">M</span>
+                <span class="text-blue">O</span>
+                <span class="text-red">B</span>
+                <span class="text-red">L</span>
+                <span class="text-blue">A</span>
+                <span class="text-blue">R</span>
+                <span class="text-blue">T</span>
+                <span class="text-blue">E</span>
+            </div>
+        </a>
+
+        <!-- Sello o isotipo integrado al lado derecho -->
+        <div class="header-brand-badge">
+            <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="management-container">
+            <p class="management-subtitle">Panel de gestión de productos.</p>
+
+            <!-- Sección Última publicación (Mesita de noche) -->
+            <h2 class="management-section-title">Última publicación:</h2>
+            <div class="last-pub-card">
+                <div class="last-pub-content">
+                    <div class="pub-image-box">
+                        <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85" alt="Mesa de centro" />
+                        <p>Mesa de centro<br>Precio</p>
+                    </div>
+                    <div class="pub-details">
+                        <p><strong>Fecha de publicación:</strong> ___________________</p>
+                        <p><strong>Autor:</strong> ___________________</p>
+                        <p><strong>Proveedor:</strong> ___________________</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección Agregar Producto -->
+            <h2 class="management-section-title">Agregar Producto:</h2>
+            <div class="form-section-box">
+                <div class="form-grid-layout">
+                    <div class="form-column-left">
+                        <div>
+                            <div style="margin-bottom: 8px; font-weight: bold;">Imagen:</div>
+                            <div class="upload-box-placeholder">+</div>
+                        </div>
+                        <button class="btn-action-form" type="button">Agregar</button>
+                    </div>
+
+                    <div class="form-column-right">
+                        <div class="form-fields-stack">
+                            <label class="input-row-line"><span>Nombre:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Categoría:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Dimensiones:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Materiales:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Descripción:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Precio:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Cantidad:</span><input type="text" /></label>
+                        </div>
+                        <button class="btn-action-form" type="button">Limpiar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección Editar Producto (Tabla) -->
+            <h2 class="management-section-title">Editar Producto:</h2>
+            <div class="edit-table-wrapper">
+                <table class="edit-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>ID</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Silla tipo1</td>
+                            <td>Cocina</td>
+                            <td>1*</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>Silla tipo2</td>
+                            <td>Sala</td>
+                            <td>34*</td>
+                            <td>50</td>
+                        </tr>
+                        <tr>
+                            <td>Mesa tipo4</td>
+                            <td>Oficina</td>
+                            <td>156*</td>
+                            <td>10</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sección Previsualización del producto (Base moderna de madera) -->
+            <h2 class="management-section-title">Previsualización del producto:</h2>
+            <div class="form-section-box">
+                <div class="form-grid-layout">
+                    <div class="form-column-left">
+                        <div>
+                            <div style="margin-bottom: 8px; font-weight: bold;">Imagen:</div>
+                            <div class="pub-image-box" style="width: 100%;">
+                                <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=85" alt="Base moderna de madera" />
+                            </div>
+                        </div>
+                        <button class="btn-action-form" type="button">Cambiar</button>
+                    </div>
+
+                    <div class="form-column-right">
+                        <div class="form-fields-stack">
+                            <label class="input-row-line"><span>Nombre:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Categoría:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Dimensiones:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Materiales:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Descripción:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Precio:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Cantidad:</span><input type="text" /></label>
+                        </div>
+                        <button class="btn-action-form" type="button">Borrar producto</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -9,62 +9,46 @@
 <body>
 
     <header class="navbar catalogo-nav">
-        <a href="oficina.html" class="btn-back" title="Volver a Dormitorio">←</a>
-        
-        <a href="index.html" class="logo-link">
+        <a href="estudio.html" class="btn-back" title="Volver a Estudio">←</a>
+        <a href="inicio.html" class="logo-link">
             <div class="logo">
-                <span class="text-blue">A</span>
-                <span class="text-blue">M</span>
-                <span class="text-blue">O</span>
-                <span class="text-red">B</span>
-                <span class="text-red">L</span>
-                <span class="text-blue">A</span>
-                <span class="text-blue">R</span>
-                <span class="text-blue">T</span>
-                <span class="text-blue">E</span>
+                <span class="text-blue">A</span><span class="text-blue">M</span><span class="text-blue">O</span><span class="text-red">B</span><span class="text-red">L</span><span class="text-blue">A</span><span class="text-blue">R</span><span class="text-blue">T</span><span class="text-blue">E</span>
             </div>
         </a>
     </header>
 
     <main class="main-container">
         <section class="product-detail-header">
-            <p class="product-detail-title">Escritorio ejecutivo Nova</p>
+            <p class="product-detail-title">Escritorio ejecutivo minimalista</p>
         </section>
 
         <section class="product-main-card">
             <div class="product-main-image-wrapper">
-                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Vista del producto" />
+                <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=85" alt="Vista del producto" />
             </div>
         </section>
 
         <section class="product-specs">
-    <p><strong>Dimensiones:</strong> 160cm x 80cm x 75cm</p>
-    <p><strong>Materiales:</strong> Madera industrializada / Estructura metálica electrificada / Pasa-cables integrado</p>
-    <p><strong>Descripción:</strong> Escritorio amplio para oficina o teletrabajo con diseño corporativo, alta resistencia al rayado y pasacables integrado.</p>
-    <br>
-    <p class="specs-price"><strong>Precio:</strong> $ 890.000</p>
-</section>
+            <p><strong>Dimensiones:</strong> 120cm x 60cm x 75cm</p>
+            <p><strong>Materiales:</strong> Tablero contrachapado y estructura metálica</p>
+            <p><strong>Descripción:</strong> Escritorio moderno ideal para oficina en casa o estudio profesional con diseño limpio.</p>
+            <br>
+            <p class="specs-price"><strong>Precio:</strong> $ 480.000</p>
+        </section>
 
-<section class="product-actions-section">
-    <div class="product-actions-grid">
-        <a href="visualizador3d.html" class="product-card card-action-btn">
-            <div class="action-icon-wrapper">
-                <span class="action-emoji">🧊</span>
+        <section class="product-actions-section">
+            <div class="product-actions-grid">
+                <a href="visualizador3d.html" class="product-card card-action-btn">
+                    <div class="action-icon-wrapper"><span class="action-emoji">🧊</span></div>
+                    <p>Pasar a vista 3D</p>
+                </a>
+                <a href="carrito.html" class="product-card card-action-btn" onclick="addProductToCart('Escritorio ejecutivo minimalista', 480000, 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=85', event)">
+                    <div class="action-icon-wrapper"><span class="action-emoji">🛒</span></div>
+                    <p>Agregar al carrito</p>
+                </a>
             </div>
-            <p>Pasar a vista 3D</p>
-        </a>
-
-        <a href="carrito.html" class="product-card card-action-btn" onclick="addProductToCart('Escritorio ejecutivo Nova', 890000, 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85', event)">
-            <div class="action-icon-wrapper">
-                <span class="action-emoji">🛒</span>
-            </div>
-            <p>Agregar al carrito</p>
-        </a>
-    </div>
-</section>
+        </section>
     </main>
-
-    <!-- JS exclusivo para la funcionalidad de compra -->
     <script src="script.js"></script>
 </body>
 </html>
