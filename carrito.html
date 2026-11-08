@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoblarte - Carrito de Compras</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header class="navbar catalogo-nav">
+        <a href="producto.html" class="btn-back" title="Volver">←</a>
+        
+        <a href="index.html" class="logo-link">
+            <div class="logo">
+                <span class="text-blue">A</span>
+                <span class="text-blue">M</span>
+                <span class="text-blue">O</span>
+                <span class="text-red">B</span>
+                <span class="text-red">L</span>
+                <span class="text-blue">A</span>
+                <span class="text-blue">R</span>
+                <span class="text-blue">T</span>
+                <span class="text-blue">E</span>
+            </div>
+        </a>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="cart-header-section">
+            <h1 class="cart-title-main">Carrito de compras:</h1>
+        </section>
+
+        <section class="cart-table-wrapper">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-table-body">
+                    <!-- Los productos guardados se insertan dinámicamente -->
+                </tbody>
+            </table>
+
+            <div class="cart-total-box">
+                <p>Total:</p>
+                <p class="total-amount" id="cart-total-price">$ 0</p>
+            </div>
+        </section>
+
+        <section class="cart-footer-actions">
+            <a href="catalogo.html" class="btn-cart-nav btn-continue">
+                <span>←</span> Continuar comprando
+            </a>
+            <a href="contacto.html" class="btn-cart-nav btn-checkout">
+                Opciones de pago <span>→</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- JS exclusivo para renderizado y cálculo del carrito -->
+    <script src="script.js"></script>
+</body>
+</html>

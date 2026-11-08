@@ -1,0 +1,797 @@
+/* =========================================
+   1. RESET Y ESTILOS BASE
+========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background-color: #FAF5EE;
+    color: #000000;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* =========================================
+   2. ENCABEZADO Y NAVEGACIÓN
+========================================= */
+.navbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding: 30px 50px 10px 50px;
+}
+
+.catalogo-nav {
+    justify-content: space-between;
+}
+
+.logo-link {
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.logo {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.text-blue { color: #5571F1; }
+.text-red { color: #F14D41; }
+
+.btn-back {
+    font-size: 1.8rem;
+    text-decoration: none;
+    color: #000000;
+    margin-right: 15px;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.btn-back:hover {
+    transform: translateX(-3px);
+}
+
+/* =========================================
+   3. CONTENEDOR PRINCIPAL Y HERO
+========================================= */
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 20px 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-subtitle {
+    font-family: "Georgia", serif;
+    font-size: 1.1rem;
+    color: #333333;
+    text-align: center;
+    margin-bottom: 12px;
+    max-width: 700px;
+}
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-title {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 3.2rem;
+    color: #000000;
+    margin-bottom: 25px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.hero-image-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: 10px 0 35px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #EBF0FF;
+    padding: 20px;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* =========================================
+   4. BOTONES DE ACCIÓN RÁPIDA (GRID INICIO)
+========================================= */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.action-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #EEDFD7;
+    padding: 20px 28px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: #000000;
+    font-family: "Georgia", serif;
+    font-size: 1.15rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+    background-color: #E5D2C8;
+}
+
+.arrow {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+/* =========================================
+   5. SECCIÓN DE CATÁLOGO / CATEGORÍAS
+========================================= */
+.catalog-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.catalog-title {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.catalog-subtitle {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    color: #444444;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.4;
+}
+
+.categories-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #EEDFD7;
+    width: 100%;
+    padding: 25px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: #000000;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    background-color: #E5D2C8;
+}
+
+.category-icon-wrapper {
+    width: 140px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.category-icon {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.category-card h2 {
+    font-family: "Georgia", serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.category-description {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #333333;
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.4;
+    max-width: 580px;
+}
+
+/* =========================================
+   6. BANNER DE CATEGORÍA (SIN IMAGEN)
+========================================= */
+.category-banner {
+    background-color: #EEDFD7;
+    width: 100%;
+    max-width: 600px;
+    padding: 22px 20px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.category-banner h1 {
+    font-family: "Georgia", serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #000000;
+}
+
+/* =========================================
+   7. PRODUCTOS Y DETALLE
+========================================= */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.product-card {
+    background-color: #7187C3;
+    border-radius: 15px;
+    padding: 12px;
+    text-decoration: none;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    background-color: #5D74B0;
+}
+
+.product-image-wrapper {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.product-image-wrapper img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.product-info {
+    text-align: left;
+    padding: 4px;
+}
+
+.product-info h3 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    font-weight: normal;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.product-price {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.product-detail-header {
+    width: 100%;
+    max-width: 600px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.product-detail-title {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    color: #333333;
+}
+
+.product-main-card {
+    background-color: #7187C3;
+    width: 100%;
+    max-width: 600px;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.product-main-image-wrapper {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-main-image-wrapper img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.product-specs {
+    width: 100%;
+    max-width: 600px;
+    text-align: left;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #222222;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.product-actions-section {
+    width: 100%;
+    max-width: 600px;
+    text-align: left;
+}
+
+.similar-title {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.product-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.card-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 160px;
+    background-color: #7187C3;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #FFFFFF;
+    padding: 20px 10px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.card-action-btn:hover {
+    transform: translateY(-3px);
+    background-color: #5D74B0;
+}
+
+.action-icon-wrapper {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+}
+
+.card-action-btn p {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   8. VISTA INTERACTIVA 3D
+========================================= */
+.viewer-3d-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 320px;
+    background-color: #EEDFD7;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0 25px 0;
+    overflow: hidden;
+}
+
+.viewer-3d-image {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+.rotation-indicator {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    color: #333333;
+    user-select: none;
+}
+
+.controls-3d-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.btn-control-3d {
+    background-color: #EEDFD7;
+    color: #000000;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    padding: 14px 10px;
+    border-radius: 15px;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-control-3d:hover {
+    background-color: #E5D2C8;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   9. DISEÑO ADAPTATIVO (MÓVILES)
+========================================= */
+@media screen and (max-width: 768px) {
+    .navbar {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .catalogo-nav {
+        justify-content: space-between;
+        padding: 15px 20px;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-grid {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   VISTA DEL CARRITO DE COMPRAS
+========================================= */
+.cart-header-section {
+    width: 100%;
+    max-width: 650px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.cart-title-main {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #333333;
+    font-weight: normal;
+}
+
+.cart-table-wrapper {
+    width: 100%;
+    max-width: 650px;
+    background-color: #EEDFD7; /* Fondo cálido característico */
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cart-table th, 
+.cart-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #C4B2A8;
+    vertical-align: middle;
+}
+
+.cart-table th {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #333333;
+    font-weight: bold;
+}
+
+.cart-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cart-prod-name {
+    font-size: 0.9rem;
+    color: #222222;
+}
+
+.cart-prod-img-box {
+    width: 90px;
+    height: 65px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.cart-prod-img-box img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+.cart-quantity {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #222222;
+}
+
+.cart-price-action {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.price-val {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #222222;
+}
+
+/* Botón rojo de eliminar ítem */
+.btn-delete-item {
+    background-color: #F14D41;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    width: fit-content;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-delete-item:hover {
+    background-color: #D93B30;
+    transform: translateY(-2px);
+}
+
+/* Cuadro de Total */
+.cart-total-box {
+    background-color: #7187C3;
+    color: #FFFFFF;
+    width: 180px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-left: auto;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.cart-total-box p {
+    font-size: 0.9rem;
+}
+
+.total-amount {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+/* Botones inferiores del carrito */
+.cart-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 650px;
+    gap: 15px;
+}
+
+.btn-cart-nav {
+    background-color: #7187C3;
+    color: #FFFFFF;
+    padding: 14px 22px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-cart-nav:hover {
+    background-color: #5D74B0;
+    transform: translateY(-2px);
+}
+
+/* Adaptabilidad móvil */
+@media screen and (max-width: 600px) {
+    .cart-footer-actions {
+        flex-direction: column;
+    }
+    .btn-cart-nav {
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   VISTA DE SOPORTE / CHATBOT
+========================================= */
+.chatbot-container {
+    width: 100%;
+    max-width: 550px;
+    background-color: #EEDFD7; /* Fondo cálido característico */
+    border-radius: 25px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    margin-bottom: 30px;
+}
+
+.chatbot-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+    padding-left: 10px;
+}
+
+.chatbot-header-title h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #000000;
+}
+
+.bot-icon {
+    font-size: 1.4rem;
+}
+
+/* Caja grisácea que simula el fondo del chat */
+.chatbot-messages-box {
+    width: 100%;
+    height: 380px;
+    background-color: #D6CBC4;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+/* Burbujas de diálogo del Bot */
+.chat-bubble {
+    background-color: #F3ECE6;
+    color: #222222;
+    padding: 14px 18px;
+    border-radius: 20px;
+    max-width: 80%;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    text-align: left;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.bot-bubble {
+    align-self: flex-start;
+}
+
+/* Barra inferior para escribir mensajes */
+.chatbot-input-bar {
+    width: 100%;
+    display: flex;
+    background-color: #F3ECE6;
+    border-radius: 25px;
+    padding: 8px 8px 8px 20px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.chat-input-field {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    color: #666666;
+    outline: none;
+}
+
+.chat-send-btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5571F1; /* Azul corporativo */
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.chat-send-btn:hover {
+    transform: scale(1.1);
+}
