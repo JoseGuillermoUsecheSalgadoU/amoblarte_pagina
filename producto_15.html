@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoblarte - Detalle de Producto</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header class="navbar catalogo-nav">
+        <a href="cocina.html" class="btn-back" title="Volver a Dormitorio">←</a>
+        
+        <a href="index.html" class="logo-link">
+            <div class="logo">
+                <span class="text-blue">A</span>
+                <span class="text-blue">M</span>
+                <span class="text-blue">O</span>
+                <span class="text-red">B</span>
+                <span class="text-red">L</span>
+                <span class="text-blue">A</span>
+                <span class="text-blue">R</span>
+                <span class="text-blue">T</span>
+                <span class="text-blue">E</span>
+            </div>
+        </a>
+    </header>
+
+    <main class="main-container">
+        <section class="product-detail-header">
+            <p class="product-detail-title">Gabinete de cocina Terra</p>
+        </section>
+
+        <section class="product-main-card">
+            <div class="product-main-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=85" alt="Vista del producto" />
+            </div>
+        </section>
+
+        <section class="product-specs">
+    <p><strong>Dimensiones:</strong> 60cm x 35cm x 150cm</p>
+    <p><strong>Materiales:</strong> Madera laminada / Estantes ajustables / Herrajes metálicos reforzados</p>
+    <p><strong>Descripción:</strong> Módulo vertical de despensa con nichos abiertos y cerrados para organizar vajilla, condimentos y utensilios de cocina.</p>
+    <br>
+    <p class="specs-price"><strong>Precio:</strong> $ 420.000</p>
+</section>
+
+<section class="product-actions-section">
+    <div class="product-actions-grid">
+        <a href="visualizador3d.html" class="product-card card-action-btn">
+            <div class="action-icon-wrapper">
+                <span class="action-emoji">🧊</span>
+            </div>
+            <p>Pasar a vista 3D</p>
+        </a>
+
+        <a href="carrito.html" class="product-card card-action-btn" onclick="addProductToCart('Gabinete de cocina Terra', 420000, 'https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=85', event)">
+            <div class="action-icon-wrapper">
+                <span class="action-emoji">🛒</span>
+            </div>
+            <p>Agregar al carrito</p>
+        </a>
+    </div>
+</section>
+    </main>
+
+    <!-- JS exclusivo para la funcionalidad de compra -->
+    <script src="script.js"></script>
+</body>
+</html>

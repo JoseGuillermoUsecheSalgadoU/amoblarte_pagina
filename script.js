@@ -1,18 +1,18 @@
 // Array de productos de ejemplo (se inicializa con algunos datos por defecto si está vacío)
 const DEFAULT_PRODUCTS = [
     {
-        id: "base-madera",
-        nombre: "Base moderna de madera",
+        id: "cama-serena",
+        nombre: "Cama doble Serena",
         precio: 250000,
         cantidad: 1,
-        imagen: "imagen_muebles_02.png"
+        imagen: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85"
     },
     {
         id: "mesita-noche",
         nombre: "Mesita de noche",
         precio: 120000,
         cantidad: 1,
-        imagen: "imagen_muebles_02.png"
+        imagen: "https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=85"
     }
 ];
 
