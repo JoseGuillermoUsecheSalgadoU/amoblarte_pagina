@@ -3,15 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amoblarte - Inicio</title>
+    <title>Amoblarte - Iniciar Sesión</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+        .login-responsive-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 85vh;
+            align-items: center;
+            justify-content: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            gap: 60px;
+        }
+        .login-col-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .login-col-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        .logo-single-line {
+            white-space: nowrap;
+            font-size: 2.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+        .logo-image-real {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            object-fit: contain;
+        }
+        .login-title-responsive {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: normal;
+            text-align: left;
+            width: 100%;
+        }
+        .login-form-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .input-line-group {
+            margin-bottom: 25px;
+            text-align: left;
+            width: 100%;
+        }
+        .input-line-group label {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #000;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .input-line-field {
+            width: 100%;
+            border: none;
+            border-bottom: 1.5px solid #333;
+            background: transparent;
+            padding: 8px 0;
+            font-size: 1rem;
+            outline: none;
+            color: #333;
+        }
+        .login-links-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 35px;
+            font-size: 0.9rem;
+        }
+        .login-links-row a {
+            color: #005DC7;
+            text-decoration: underline;
+        }
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 15px;
+            width: 100%;
+        }
+        .btn-login-custom {
+            background-color: #E6DCD3;
+            border: none;
+            border-radius: 20px;
+            padding: 15px 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-login-custom:hover {
+            background-color: #D6CBC4;
+            transform: translateY(-2px);
+        }
+        @media screen and (max-width: 900px) {
+            .login-responsive-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+            .logo-single-line {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            .logo-image-real {
+                max-width: 200px;
+            }
+            .login-col-right {
+                align-items: center;
+            }
+            .login-title-responsive {
+                text-align: center;
+            }
+            .btn-login-custom {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Encabezado con logotipo interactivo -->
-    <header class="navbar">
-        <a href="index.html" class="logo-link">
-            <div class="logo">
+    <main class="login-responsive-wrapper">
+        <div class="login-col-left">
+            <div class="logo logo-single-line">
                 <span class="text-blue">A</span>
                 <span class="text-blue">M</span>
                 <span class="text-blue">O</span>
@@ -22,41 +156,36 @@
                 <span class="text-blue">T</span>
                 <span class="text-blue">E</span>
             </div>
-        </a>
-    </header>
+            <img src="logo_isotipo.png" alt="Amoblarte Muebles y Estilos" class="logo-image-real" />
+        </div>
 
-    <!-- Contenido principal -->
-    <main class="main-container">
-        <p class="hero-subtitle">Personaliza acabados, materiales y medidas en tiempo real desde tu espacio.</p>
-        
-        <section class="hero-section">
-            <h1 class="hero-title">Dale vida a tus espacios</h1>
-            
-            <div class="hero-image-wrapper">
-                <img src="imagen_muebles_02.png" alt="Ilustración isométrica de muebles" class="hero-image" />
+        <div class="login-col-right">
+            <div class="login-title-responsive">
+                <span class="text-blue">Iniciar</span> <span class="text-red">sesión</span>
             </div>
 
-            <!-- Botones de navegación rápida -->
-            <div class="quick-actions-grid">
-                <a href="catalogo.html" class="action-card">
-                    <span>Explorar Catálogo</span>
-                    <span class="arrow">⟶</span>
-                </a>
-                <a href="visualizador3d.html" class="action-card">
-                    <span>Ver en 3D</span>
-                    <span class="arrow">⟶</span>
-                </a>
-                <!-- Botón Ver Carrito actualizado -->
-                <a href="carrito.html" class="action-card">
-                    <span>Ver Carrito</span>
-                    <span class="arrow">⟶</span>
-                </a>
-                <a href="contacto.html" class="action-card">
-                    <span>Soporte</span>
-                    <span class="arrow">⟶</span>
-                </a>
-            </div>
-        </section>
+            <form class="login-form-wrapper">
+                <div class="input-line-group">
+                    <label>Correo:</label>
+                    <input type="email" class="input-line-field" required />
+                </div>
+
+                <div class="input-line-group">
+                    <label>Contraseña:</label>
+                    <input type="password" class="input-line-field" required />
+                </div>
+
+                <div class="login-links-row">
+                    <a href="#">Crear cuenta</a>
+                    <a href="#">Olvide mi Contraseña</a>
+                </div>
+
+                <div class="btn-stack">
+                    <a href="inicio.html" class="btn-login-custom">LOGIN</a>
+                    <a href="panel_control.html" class="btn-login-custom">LOGIN ADMINISTRADOR</a>
+                </div>
+            </form>
+        </div>
     </main>
 
 </body>

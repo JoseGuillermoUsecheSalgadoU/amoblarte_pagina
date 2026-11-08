@@ -3,16 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amoblarte - Soporte y ChatBOT</title>
+    <title>Amoblarte - Contáctanos</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Estilos específicos para la nueva sección de Contacto */
+        .contact-hero-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            border-radius: 25px;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-title-main {
+            font-size: 1.8rem;
+            color: #000;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .contact-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+            max-width: 450px;
+            align-items: center;
+        }
+
+        .contact-card-box {
+            background-color: rgba(235, 218, 218, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: #ff3b3b;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .contact-card-box h3 {
+            font-size: 1.1rem;
+            color: #222;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .contact-card-box p {
+            font-size: 1rem;
+            color: #333;
+            margin: 5px 0 0 0;
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Encabezado con navegación de regreso y logo interactivo -->
     <header class="navbar catalogo-nav">
-        <a href="index.html" class="btn-back" title="Volver al inicio">←</a>
+        <a href="inicio.html" class="btn-back" title="Volver al inicio">←</a>
         
-        <a href="index.html" class="logo-link">
+        <a href="inicio.html" class="logo-link">
             <div class="logo">
                 <span class="text-blue">A</span>
                 <span class="text-blue">M</span>
@@ -25,39 +91,40 @@
                 <span class="text-blue">E</span>
             </div>
         </a>
+
+        <!-- Sello o isotipo integrado al lado derecho -->
+        <div class="header-brand-badge">
+            <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
+        </div>
     </header>
 
     <main class="main-container">
-        
-        <!-- Interfaz del ChatBOT -->
-        <section class="chatbot-container">
-            
-            <div class="chatbot-header-title">
-                <h2>ChatBOT</h2>
-                <span class="bot-icon">🤖</span>
-            </div>
+        <section class="contact-hero-wrapper">
+            <h2 class="contact-title-main">Contactanos:</h2>
 
-            <!-- Ventana de chat -->
-            <div class="chatbot-messages-box">
-                <div class="chat-bubble bot-bubble">
-                    ¿En que te puedo ayudar?
+            <div class="contact-cards-container">
+                <!-- Teléfono -->
+                <div class="contact-card-box">
+                    <div class="contact-icon">📞</div>
+                    <h3>Telefono:</h3>
+                    <p>315 333333</p>
                 </div>
 
-                <div class="chat-bubble bot-bubble">
-                    Numero de contacto: ejemplo
+                <!-- Ubicación -->
+                <div class="contact-card-box">
+                    <div class="contact-icon">📍</div>
+                    <h3>Ubicacion:</h3>
+                    <p>Amoblarte@gmail.com</p>
+                </div>
+
+                <!-- Gmail -->
+                <div class="contact-card-box">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Gmail:</h3>
+                    <p>Amoblarte@gmail.com</p>
                 </div>
             </div>
-
-            <!-- Barra de entrada de mensajes -->
-            <div class="chatbot-input-bar">
-                <input type="text" placeholder="Escribir mensaje...." class="chat-input-field" readonly />
-                <button class="chat-send-btn" type="button" title="Enviar mensaje">
-                    <span>➔</span>
-                </button>
-            </div>
-
         </section>
-
     </main>
 
 </body>

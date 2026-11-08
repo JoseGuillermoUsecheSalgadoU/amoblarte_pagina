@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoblarte - Inventario y Precios</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Estilos base (Celular / Móvil - Sin cambios) */
+        .inventory-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .inventory-subtitle {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .inventory-section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 25px;
+        }
+
+        .inventory-filter-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-category-selector {
+            background-color: #cc0000;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .category-current-text {
+            font-size: 1rem;
+            color: #222;
+        }
+
+        /* Tabla de inventario móvil */
+        .inventory-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .inventory-table th, .inventory-table td {
+            border: 1.5px solid #8fa4d0;
+            padding: 12px 10px;
+            font-size: 0.95rem;
+            color: #222;
+        }
+
+        .inventory-table th {
+            background-color: rgba(143, 164, 208, 0.3);
+            font-weight: bold;
+        }
+
+        .inventory-table td {
+            background-color: rgba(235, 218, 218, 0.45);
+        }
+
+        /* Botones de ajuste (+ / -) */
+        .adjust-btn-group {
+            display: inline-flex;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #8fa4d0;
+        }
+
+        .btn-plus, .btn-minus {
+            padding: 5px 12px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-plus {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-minus {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        /* Input de precio y botón de guardar */
+        .price-cell-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .price-input {
+            width: 90px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #222;
+            outline: none;
+            padding: 2px 0;
+        }
+
+        .btn-save-row {
+            background: #d8c3c5;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .btn-save-row:hover {
+            background: #c5adb0;
+        }
+
+        /* VISTA DE ESCRITORIO: La tabla se extiende exactamente a 100px del borde derecho */
+        @media screen and (min-width: 769px) {
+            .inventory-container {
+                max-width: 100%;
+                padding-left: 60px;
+                padding-right: 100px; /* Margen exacto de 100px con el borde derecho */
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 50px;
+                align-items: start;
+            }
+
+            .inventory-sidebar {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .inventory-sidebar .inventory-subtitle {
+                margin-bottom: 0;
+            }
+
+            .inventory-sidebar .inventory-filter-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .inventory-main-content {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .inventory-main-content .inventory-section-title {
+                text-align: left;
+                margin-top: 0;
+            }
+
+            .inventory-table-wrapper {
+                width: 100%;
+            }
+
+            .inventory-table {
+                width: 100%;
+            }
+
+            .inventory-table th, .inventory-table td {
+                padding: 16px 14px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar catalogo-nav">
+        <a href="panel_control.html" class="btn-back" title="Volver al Panel de Control">←</a>
+        
+        <a href="panel_control.html" class="logo-link">
+            <div class="logo">
+                <span class="text-blue">A</span>
+                <span class="text-blue">M</span>
+                <span class="text-blue">O</span>
+                <span class="text-red">B</span>
+                <span class="text-red">L</span>
+                <span class="text-blue">A</span>
+                <span class="text-blue">R</span>
+                <span class="text-blue">T</span>
+                <span class="text-blue">E</span>
+            </div>
+        </a>
+
+        <!-- Sello o isotipo integrado al lado derecho -->
+        <div class="header-brand-badge">
+            <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="inventory-container">
+            
+            <!-- Columna Izquierda (Sidebar en Escritorio) -->
+            <div class="inventory-sidebar">
+                <p class="inventory-subtitle">Panel de Inventario.</p>
+
+                <!-- Selector de categorías -->
+                <div class="inventory-filter-row">
+                    <button class="btn-category-selector" type="button">
+                        Categorias <span>▼</span>
+                    </button>
+                    <span class="category-current-text">Categoría Actual: Sala</span>
+                </div>
+            </div>
+
+            <!-- Columna Derecha (Contenido principal y tabla alargada) -->
+            <div class="inventory-main-content">
+                <h2 class="inventory-section-title">Inventario y precios</h2>
+
+                <!-- Tabla de inventario y precios -->
+                <div class="inventory-table-wrapper">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Stock Actual</th>
+                                <th>Ajustar</th>
+                                <th>Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Silla tipo1</td>
+                                <td>2</td>
+                                <td>
+                                    <div class="adjust-btn-group">
+                                        <button type="button" class="btn-plus">+</button>
+                                        <button type="button" class="btn-minus">-</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="price-cell-wrapper">
+                                        <input type="text" class="price-input" value="120000" />
+                                        <button type="button" class="btn-save-row" title="Guardar">💾</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Silla tipo2</td>
+                                <td>1</td>
+                                <td>
+                                    <div class="adjust-btn-group">
+                                        <button type="button" class="btn-plus">+</button>
+                                        <button type="button" class="btn-minus">-</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="price-cell-wrapper">
+                                        <input type="text" class="price-input" value="130000" />
+                                        <button type="button" class="btn-save-row" title="Guardar">💾</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Mesa tipo4</td>
+                                <td>6</td>
+                                <td>
+                                    <div class="adjust-btn-group">
+                                        <button type="button" class="btn-plus">+</button>
+                                        <button type="button" class="btn-minus">-</button>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="price-cell-wrapper">
+                                        <input type="text" class="price-input" value="200000" />
+                                        <button type="button" class="btn-save-row" title="Guardar">💾</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

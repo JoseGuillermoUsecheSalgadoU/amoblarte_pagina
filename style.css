@@ -21,7 +21,7 @@ body {
 .navbar {
     display: flex;
     justify-content: flex-start;
-    align-items: center;
+    align-items: center; /* Centra verticalmente el texto y el isotipo */
     width: 100%;
     padding: 30px 50px 10px 50px;
 }
@@ -41,10 +41,11 @@ body {
     font-size: 2rem;
     font-weight: 900;
     letter-spacing: 5px;
-}.category-icon-wrapper
+}
 
-.text-blue { color: #5571F1; }
-.text-red { color: #F14D41; }
+/* Colores exactos del logotipo corporativo */
+.text-blue { color: #005DC7; }
+.text-red { color: #BC0000; }
 
 .btn-back {
     font-size: 1.8rem;
@@ -229,7 +230,6 @@ body {
     display: block;
     border-radius: 0;
 }
-
 
 .category-card h2 {
     font-family: "Georgia", serif;
@@ -495,38 +495,7 @@ body {
 }
 
 /* =========================================
-   9. DISEÑO ADAPTATIVO (MÓVILES)
-========================================= */
-@media screen and (max-width: 768px) {
-    .navbar {
-        justify-content: center;
-        padding: 20px;
-    }
-
-    .catalogo-nav {
-        justify-content: space-between;
-        padding: 15px 20px;
-    }
-
-    .hero-title {
-        font-size: 2.2rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1rem;
-    }
-
-    .quick-actions-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .categories-grid {
-        max-width: 100%;
-    }
-}
-
-/* =========================================
-   VISTA DEL CARRITO DE COMPRAS
+   9. VISTA DEL CARRITO DE COMPRAS
 ========================================= */
 .cart-header-section {
     width: 100%;
@@ -545,7 +514,7 @@ body {
 .cart-table-wrapper {
     width: 100%;
     max-width: 650px;
-    background-color: #EEDFD7; /* Fondo cálido característico */
+    background-color: #EEDFD7;
     border-radius: 20px;
     padding: 20px;
     margin-bottom: 30px;
@@ -617,7 +586,6 @@ body {
     color: #222222;
 }
 
-/* Botón rojo de eliminar ítem */
 .btn-delete-item {
     background-color: #F14D41;
     color: #FFFFFF;
@@ -635,7 +603,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Cuadro de Total */
 .cart-total-box {
     background-color: #7187C3;
     color: #FFFFFF;
@@ -657,7 +624,6 @@ body {
     margin-top: 4px;
 }
 
-/* Botones inferiores del carrito */
 .cart-footer-actions {
     display: flex;
     justify-content: space-between;
@@ -670,14 +636,16 @@ body {
     background-color: #7187C3;
     color: #FFFFFF;
     padding: 14px 22px;
-    border-radius: 20px;
+    border-radius: 15px;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: bold;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     transition: background-color 0.2s ease, transform 0.2s ease;
+    flex: 1;
+    justify-content: center;
 }
 
 .btn-cart-nav:hover {
@@ -685,118 +653,37 @@ body {
     transform: translateY(-2px);
 }
 
-/* Adaptabilidad móvil */
-@media screen and (max-width: 600px) {
-    .cart-footer-actions {
-        flex-direction: column;
-    }
-    .btn-cart-nav {
-        justify-content: center;
-    }
+.header-brand-badge {
+    display: flex;
+    align-items: center;
+}
+
+.header-brand-badge img.brand-isotipo {
+    height: 70px; /* Altura exacta en pixeles para emparejarse con el tamaño del texto */
+    width: auto;
+    object-fit: contain;
+    display: block;
 }
 
 /* =========================================
-   VISTA DE SOPORTE / CHATBOT
+   AJUSTE RESPONSIVO PARA EL ENCABEZADO
 ========================================= */
-.chatbot-container {
-    width: 100%;
-    max-width: 550px;
-    background-color: #EEDFD7; /* Fondo cálido característico */
-    border-radius: 25px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-    margin-bottom: 30px;
-}
+@media screen and (max-width: 600px) {
+    .navbar {
+        padding: 20px 12px 10px 12px;
+    }
 
-.chatbot-header-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin-bottom: 20px;
-    padding-left: 10px;
-}
+    .logo {
+        font-size: 1.6rem; /* Aumentamos el tamaño del texto para que destaque más */
+        letter-spacing: 2px;
+    }
 
-.chatbot-header-title h2 {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #000000;
-}
+    .btn-back {
+        font-size: 1.4rem;
+        margin-right: 5px;
+    }
 
-.bot-icon {
-    font-size: 1.4rem;
-}
-
-/* Caja grisácea que simula el fondo del chat */
-.chatbot-messages-box {
-    width: 100%;
-    height: 380px;
-    background-color: #D6CBC4;
-    border-radius: 15px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    overflow-y: auto;
-    margin-bottom: 20px;
-}
-
-/* Burbujas de diálogo del Bot */
-.chat-bubble {
-    background-color: #F3ECE6;
-    color: #222222;
-    padding: 14px 18px;
-    border-radius: 20px;
-    max-width: 80%;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 0.95rem;
-    text-align: left;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-}
-
-.bot-bubble {
-    align-self: flex-start;
-}
-
-/* Barra inferior para escribir mensajes */
-.chatbot-input-bar {
-    width: 100%;
-    display: flex;
-    background-color: #F3ECE6;
-    border-radius: 25px;
-    padding: 8px 8px 8px 20px;
-    align-items: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
-}
-
-.chat-input-field {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 0.95rem;
-    color: #666666;
-    outline: none;
-}
-
-.chat-send-btn {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #5571F1; /* Azul corporativo */
-    font-size: 1.2rem;
-    transition: transform 0.2s ease;
-}
-
-.chat-send-btn:hover {
-    transform: scale(1.1);
+    .header-brand-badge img.brand-isotipo {
+        height: 52px; /* Aumentamos proporcionalmente el isotipo para acompañar al texto */
+    }
 }
