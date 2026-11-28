@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoblarte - Pago</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="pago.css" />
+</head>
+<body>
+
+    <header class="navbar catalogo-nav">
+        <a href="carrito.html" class="btn-back" title="Volver al carrito" aria-label="Volver al carrito">←</a>
+
+        <a href="inicio.html" class="logo-link" aria-label="Amoblarte, ir al inicio">
+            <div class="logo">
+                <span class="text-blue">A</span>
+                <span class="text-blue">M</span>
+                <span class="text-blue">O</span>
+                <span class="text-red">B</span>
+                <span class="text-red">L</span>
+                <span class="text-blue">A</span>
+                <span class="text-blue">R</span>
+                <span class="text-blue">T</span>
+                <span class="text-blue">E</span>
+            </div>
+        </a>
+
+        <div class="header-brand-badge">
+            <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="cart-header-section">
+            <h1 class="cart-title-main">Pago de tu pedido:</h1>
+        </section>
+
+        <!-- Carrito vacío -->
+        <section id="pay-empty" class="pay-card pay-empty" hidden>
+            <h2>Tu carrito está vacío</h2>
+            <p>Agrega muebles al carrito para poder pagar.</p>
+            <br>
+            <a href="catalogo.html" class="btn-cart-nav" style="background-color:#2F4580;">Ver catálogo</a>
+        </section>
+
+        <!-- Formulario de pago -->
+        <div id="pay-layout" class="pay-layout">
+            <section class="pay-card" aria-labelledby="resumen-titulo">
+                <h2 id="resumen-titulo">Resumen del pedido</h2>
+                <ul id="pay-summary" class="pay-summary-list"></ul>
+                <div class="pay-total">
+                    <span>Total:</span>
+                    <span id="pay-total-price">$ 0</span>
+                </div>
+            </section>
+
+            <form id="pay-form" novalidate>
+                <div class="pay-card" style="margin-bottom:20px;">
+                    <h2>Datos de envío</h2>
+
+                    <div class="pay-field">
+                        <label for="envio-nombre">Nombre completo</label>
+                        <input type="text" id="envio-nombre" autocomplete="name" aria-describedby="err-envio-nombre" />
+                        <span class="pay-error" id="err-envio-nombre" role="alert"></span>
+                    </div>
+
+                    <div class="pay-field">
+                        <label for="envio-email">Correo electrónico</label>
+                        <input type="email" id="envio-email" autocomplete="email" aria-describedby="err-envio-email" />
+                        <span class="pay-error" id="err-envio-email" role="alert"></span>
+                    </div>
+
+                    <div class="pay-field">
+                        <label for="envio-telefono">Teléfono</label>
+                        <input type="tel" id="envio-telefono" autocomplete="tel" inputmode="numeric" aria-describedby="err-envio-telefono" />
+                        <span class="pay-error" id="err-envio-telefono" role="alert"></span>
+                    </div>
+
+                    <div class="pay-row">
+                        <div class="pay-field">
+                            <label for="envio-ciudad">Ciudad</label>
+                            <input type="text" id="envio-ciudad" autocomplete="address-level2" aria-describedby="err-envio-ciudad" />
+                            <span class="pay-error" id="err-envio-ciudad" role="alert"></span>
+                        </div>
+                        <div class="pay-field">
+                            <label for="envio-direccion">Dirección</label>
+                            <input type="text" id="envio-direccion" autocomplete="street-address" aria-describedby="err-envio-direccion" />
+                            <span class="pay-error" id="err-envio-direccion" role="alert"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pay-card">
+                    <h2>Datos de la tarjeta</h2>
+
+                    <div class="pay-field">
+                        <label for="tarjeta-numero">Número de tarjeta</label>
+                        <input type="text" id="tarjeta-numero" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="cc-number" aria-describedby="err-tarjeta-numero" />
+                        <span class="pay-error" id="err-tarjeta-numero" role="alert"></span>
+                    </div>
+
+                    <div class="pay-field">
+                        <label for="tarjeta-titular">Nombre del titular</label>
+                        <input type="text" id="tarjeta-titular" autocomplete="cc-name" aria-describedby="err-tarjeta-titular" />
+                        <span class="pay-error" id="err-tarjeta-titular" role="alert"></span>
+                    </div>
+
+                    <div class="pay-row">
+                        <div class="pay-field">
+                            <label for="tarjeta-vence">Vencimiento (MM/AA)</label>
+                            <input type="text" id="tarjeta-vence" inputmode="numeric" maxlength="5" placeholder="08/28" autocomplete="cc-exp" aria-describedby="err-tarjeta-vence" />
+                            <span class="pay-error" id="err-tarjeta-vence" role="alert"></span>
+                        </div>
+                        <div class="pay-field">
+                            <label for="tarjeta-cvv">CVV</label>
+                            <input type="password" id="tarjeta-cvv" inputmode="numeric" maxlength="4" autocomplete="cc-csc" aria-describedby="err-tarjeta-cvv" />
+                            <span class="pay-error" id="err-tarjeta-cvv" role="alert"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-pay">Pagar ahora</button>
+                    <p class="pay-note">Pago simulado: no se realiza ningún cobro real. No uses datos de una tarjeta verdadera.</p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Confirmación -->
+        <section id="pay-success" class="pay-card pay-success" hidden tabindex="-1">
+            <h2>¡Pago exitoso!</h2>
+            <p>Gracias por tu compra en Amoblarte.</p>
+            <p class="order-number">Pedido <span id="order-number"></span></p>
+            <p id="order-total-text"></p>
+            <br>
+            <a href="inicio.html" class="btn-pay">Volver al inicio</a>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="pago.js"></script>
+</body>
+</html>
