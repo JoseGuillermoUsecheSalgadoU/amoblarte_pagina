@@ -36,6 +36,12 @@
             flex-wrap: wrap;
         }
 
+        /* Menú desplegable de categorías */
+        .category-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
         .btn-category-selector {
             background-color: #cc0000;
             color: #fff;
@@ -49,6 +55,39 @@
             gap: 10px;
             cursor: pointer;
             box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .category-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            background: #fff;
+            border: 1.5px solid #8fa4d0;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            min-width: 190px;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .category-dropdown-menu.open {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-dropdown-menu button {
+            background: #fff;
+            border: none;
+            padding: 10px 16px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #222;
+            cursor: pointer;
+        }
+
+        .category-dropdown-menu button:hover {
+            background: rgba(143, 164, 208, 0.25);
         }
 
         .category-current-text {
@@ -124,7 +163,7 @@
         }
 
         .price-input {
-            width: 90px;
+            width: 100px;
             background: transparent;
             border: none;
             border-bottom: 1px solid #333;
@@ -149,12 +188,12 @@
             background: #c5adb0;
         }
 
-        /* VISTA DE ESCRITORIO: La tabla se extiende exactamente a 100px del borde derecho */
+        /* VISTA DE ESCRITORIO */
         @media screen and (min-width: 769px) {
             .inventory-container {
                 max-width: 100%;
                 padding-left: 60px;
-                padding-right: 100px; /* Margen exacto de 100px con el borde derecho */
+                padding-right: 100px;
                 display: grid;
                 grid-template-columns: 280px 1fr;
                 gap: 50px;
@@ -188,11 +227,7 @@
                 margin-top: 0;
             }
 
-            .inventory-table-wrapper {
-                width: 100%;
-            }
-
-            .inventory-table {
+            .inventory-table-wrapper, .inventory-table {
                 width: 100%;
             }
 
@@ -222,7 +257,6 @@
             </div>
         </a>
 
-        <!-- Sello o isotipo integrado al lado derecho -->
         <div class="header-brand-badge">
             <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
         </div>
@@ -231,24 +265,29 @@
     <main class="main-container">
         <div class="inventory-container">
             
-            <!-- Columna Izquierda (Sidebar en Escritorio) -->
             <div class="inventory-sidebar">
                 <p class="inventory-subtitle">Panel de Inventario.</p>
 
-                <!-- Selector de categorías -->
                 <div class="inventory-filter-row">
-                    <button class="btn-category-selector" type="button">
-                        Categorias <span>▼</span>
-                    </button>
-                    <span class="category-current-text">Categoría Actual: Sala</span>
+                    <div class="category-dropdown">
+                        <button class="btn-category-selector" id="btn-category-toggle" type="button">
+                            Categorias <span>▼</span>
+                        </button>
+                        <div class="category-dropdown-menu" id="category-dropdown-menu">
+                            <button type="button" data-cat="todas">Todas</button>
+                            <button type="button" data-cat="sala">Sala</button>
+                            <button type="button" data-cat="dormitorio">Dormitorio</button>
+                            <button type="button" data-cat="comedor">Cocina y Comedor</button>
+                            <button type="button" data-cat="estudio">Oficina y Estudio</button>
+                        </div>
+                    </div>
+                    <span class="category-current-text" id="current-category-label">Categoría Actual: Todas</span>
                 </div>
             </div>
 
-            <!-- Columna Derecha (Contenido principal y tabla alargada) -->
             <div class="inventory-main-content">
                 <h2 class="inventory-section-title">Inventario y precios</h2>
 
-                <!-- Tabla de inventario y precios -->
                 <div class="inventory-table-wrapper">
                     <table class="inventory-table">
                         <thead>
@@ -259,62 +298,8 @@
                                 <th>Precio</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>Silla tipo1</td>
-                                <td>2</td>
-                                <td>
-                                    <div class="adjust-btn-group">
-                                        <button type="button" class="btn-plus">+</button>
-                                        <button type="button" class="btn-minus">-</button>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="price-cell-wrapper">
-                                        <input type="text" class="price-input" value="120000" />
-                                        <button type="button" class="btn-save-row" title="Guardar">💾</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Silla tipo2</td>
-                                <td>1</td>
-                                <td>
-                                    <div class="adjust-btn-group">
-                                        <button type="button" class="btn-plus">+</button>
-                                        <button type="button" class="btn-minus">-</button>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="price-cell-wrapper">
-                                        <input type="text" class="price-input" value="130000" />
-                                        <button type="button" class="btn-save-row" title="Guardar">💾</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Mesa tipo4</td>
-                                <td>6</td>
-                                <td>
-                                    <div class="adjust-btn-group">
-                                        <button type="button" class="btn-plus">+</button>
-                                        <button type="button" class="btn-minus">-</button>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="price-cell-wrapper">
-                                        <input type="text" class="price-input" value="200000" />
-                                        <button type="button" class="btn-save-row" title="Guardar">💾</button>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
-                            <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+                        <tbody id="inventory-table-body">
+                            <!-- Se llena automáticamente desde script.js -->
                         </tbody>
                     </table>
                 </div>
@@ -323,5 +308,6 @@
         </div>
     </main>
 
+    <script src="script.js"></script>
 </body>
 </html>

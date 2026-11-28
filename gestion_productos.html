@@ -116,6 +116,20 @@
             color: #fff;
             font-size: 3rem;
             cursor: pointer;
+            overflow: hidden;
+        }
+
+        .editable-img-box {
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 0;
+        }
+
+        .editable-img-hint {
+            font-size: 0.8rem;
+            color: #444;
+            margin-top: 6px;
+            text-align: center;
         }
 
         .form-column-right {
@@ -143,7 +157,8 @@
             margin-bottom: 3px;
         }
 
-        .input-row-line input {
+        .input-row-line input,
+        .input-row-line select {
             border: none;
             border-bottom: 1.5px solid #333;
             background: transparent;
@@ -171,6 +186,73 @@
 
         .btn-action-form:hover {
             background-color: #d0b4b7;
+        }
+
+        /* Filtro de categorías */
+        .admin-filter-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .btn-category-selector {
+            background-color: #cc0000;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .category-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            background: #fff;
+            border: 1.5px solid #8fa4d0;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            min-width: 190px;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .category-dropdown-menu.open {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-dropdown-menu button {
+            background: #fff;
+            border: none;
+            padding: 10px 16px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #222;
+            cursor: pointer;
+        }
+
+        .category-dropdown-menu button:hover {
+            background: rgba(143, 164, 208, 0.25);
+        }
+
+        .category-current-text {
+            font-size: 1rem;
+            color: #222;
         }
 
         /* Tabla de Edición */
@@ -205,6 +287,34 @@
         .edit-table td {
             background-color: rgba(235, 218, 218, 0.45);
         }
+
+        .edit-table tr.edit-row {
+            cursor: pointer;
+        }
+
+        .edit-table tr.edit-row:hover td {
+            background-color: rgba(143, 164, 208, 0.25);
+        }
+
+        .edit-table tr.selected-row td {
+            background-color: rgba(123, 158, 219, 0.4);
+            font-weight: bold;
+        }
+
+        /* Responsivo para móvil */
+        @media screen and (max-width: 700px) {
+            .last-pub-content,
+            .form-grid-layout {
+                flex-direction: column;
+            }
+
+            .pub-image-box,
+            .pub-details,
+            .form-column-left,
+            .form-column-right {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -226,7 +336,6 @@
             </div>
         </a>
 
-        <!-- Sello o isotipo integrado al lado derecho -->
         <div class="header-brand-badge">
             <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
         </div>
@@ -236,18 +345,18 @@
         <div class="management-container">
             <p class="management-subtitle">Panel de gestión de productos.</p>
 
-            <!-- Sección Última publicación (Mesita de noche) -->
+            <!-- Sección Última publicación -->
             <h2 class="management-section-title">Última publicación:</h2>
             <div class="last-pub-card">
                 <div class="last-pub-content">
                     <div class="pub-image-box">
-                        <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85" alt="Mesa de centro" />
-                        <p>Mesa de centro<br>Precio</p>
+                        <img id="last-pub-img" src="" alt="Último producto" />
+                        <p id="last-pub-title">Cargando...</p>
                     </div>
                     <div class="pub-details">
-                        <p><strong>Fecha de publicación:</strong> ___________________</p>
-                        <p><strong>Autor:</strong> ___________________</p>
-                        <p><strong>Proveedor:</strong> ___________________</p>
+                        <p><strong>Fecha de publicación:</strong> <span id="last-pub-fecha">-</span></p>
+                        <p><strong>Autor:</strong> <span id="last-pub-autor">-</span></p>
+                        <p><strong>Proveedor:</strong> <span id="last-pub-proveedor">-</span></p>
                     </div>
                 </div>
             </div>
@@ -259,28 +368,57 @@
                     <div class="form-column-left">
                         <div>
                             <div style="margin-bottom: 8px; font-weight: bold;">Imagen:</div>
-                            <div class="upload-box-placeholder">+</div>
+                            <div class="upload-box-placeholder" id="add-upload-box" title="Haz clic para subir una imagen">+</div>
+                            <input type="file" id="add-img-file" accept="image/*" style="display: none;" />
+                            <label class="input-row-line" style="margin-top: 10px;">
+                                <span style="font-size: 0.8rem;">O pega URL de imagen:</span>
+                                <input type="text" id="add-img-url" placeholder="https://..." />
+                            </label>
                         </div>
-                        <button class="btn-action-form" type="button">Agregar</button>
+                        <button class="btn-action-form" id="btn-add-product" type="button">Agregar</button>
                     </div>
 
                     <div class="form-column-right">
                         <div class="form-fields-stack">
-                            <label class="input-row-line"><span>Nombre:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Categoría:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Dimensiones:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Materiales:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Descripción:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Precio:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Cantidad:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Nombre:</span><input type="text" id="add-nombre" /></label>
+                            <label class="input-row-line">
+                                <span>Categoría:</span>
+                                <select id="add-categoria">
+                                    <option value="sala">Sala</option>
+                                    <option value="dormitorio">Dormitorio</option>
+                                    <option value="comedor">Cocina y Comedor</option>
+                                    <option value="estudio">Oficina y Estudio</option>
+                                </select>
+                            </label>
+                            <label class="input-row-line"><span>Dimensiones:</span><input type="text" id="add-dimensiones" placeholder="Ej: 120cm x 60cm x 75cm" /></label>
+                            <label class="input-row-line"><span>Materiales:</span><input type="text" id="add-materiales" /></label>
+                            <label class="input-row-line"><span>Descripción:</span><input type="text" id="add-descripcion" /></label>
+                            <label class="input-row-line"><span>Precio:</span><input type="number" id="add-precio" min="0" /></label>
+                            <label class="input-row-line"><span>Cantidad:</span><input type="number" id="add-cantidad" min="0" /></label>
                         </div>
-                        <button class="btn-action-form" type="button">Limpiar</button>
+                        <button class="btn-action-form" id="btn-clear-form" type="button">Limpiar</button>
                     </div>
                 </div>
             </div>
 
             <!-- Sección Editar Producto (Tabla) -->
             <h2 class="management-section-title">Editar Producto:</h2>
+            <div class="admin-filter-row">
+                <div class="category-dropdown">
+                    <button class="btn-category-selector" id="btn-category-toggle" type="button">
+                        Categorias <span>▼</span>
+                    </button>
+                    <div class="category-dropdown-menu" id="category-dropdown-menu">
+                        <button type="button" data-cat="todas">Todas</button>
+                        <button type="button" data-cat="sala">Sala</button>
+                        <button type="button" data-cat="dormitorio">Dormitorio</button>
+                        <button type="button" data-cat="comedor">Cocina y Comedor</button>
+                        <button type="button" data-cat="estudio">Oficina y Estudio</button>
+                    </div>
+                </div>
+                <span class="category-current-text" id="current-category-label">Categoría Actual: Todas</span>
+            </div>
+
             <div class="edit-table-wrapper">
                 <table class="edit-table">
                     <thead>
@@ -288,57 +426,54 @@
                             <th>Producto</th>
                             <th>Categoría</th>
                             <th>ID</th>
-                            <th>Total</th>
+                            <th>Stock</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Silla tipo1</td>
-                            <td>Cocina</td>
-                            <td>1*</td>
-                            <td>20</td>
-                        </tr>
-                        <tr>
-                            <td>Silla tipo2</td>
-                            <td>Sala</td>
-                            <td>34*</td>
-                            <td>50</td>
-                        </tr>
-                        <tr>
-                            <td>Mesa tipo4</td>
-                            <td>Oficina</td>
-                            <td>156*</td>
-                            <td>10</td>
-                        </tr>
+                    <tbody id="edit-products-tbody">
+                        <!-- Se llena automáticamente desde script.js -->
                     </tbody>
                 </table>
             </div>
 
-            <!-- Sección Previsualización del producto (Base moderna de madera) -->
+            <!-- Sección Previsualización del producto -->
             <h2 class="management-section-title">Previsualización del producto:</h2>
             <div class="form-section-box">
                 <div class="form-grid-layout">
                     <div class="form-column-left">
                         <div>
                             <div style="margin-bottom: 8px; font-weight: bold;">Imagen:</div>
-                            <div class="pub-image-box" style="width: 100%;">
-                                <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=85" alt="Base moderna de madera" />
+                            <div class="pub-image-box editable-img-box" id="edit-img-box" style="width: 100%;" title="Haz clic para cambiar la imagen">
+                                <img id="edit-img-preview" src="" alt="Previsualización" />
                             </div>
+                            <p class="editable-img-hint">Haz clic en la imagen para subir otra</p>
+                            <input type="file" id="edit-img-file" accept="image/*" style="display: none;" />
+                            <label class="input-row-line" style="margin-top: 8px;">
+                                <span style="font-size: 0.8rem;">O cambia la URL:</span>
+                                <input type="text" id="edit-img-url" placeholder="https://..." />
+                            </label>
                         </div>
-                        <button class="btn-action-form" type="button">Cambiar</button>
+                        <button class="btn-action-form" id="btn-update-product" type="button">Cambiar</button>
                     </div>
 
                     <div class="form-column-right">
                         <div class="form-fields-stack">
-                            <label class="input-row-line"><span>Nombre:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Categoría:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Dimensiones:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Materiales:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Descripción:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Precio:</span><input type="text" /></label>
-                            <label class="input-row-line"><span>Cantidad:</span><input type="text" /></label>
+                            <label class="input-row-line"><span>Nombre:</span><input type="text" id="edit-nombre" /></label>
+                            <label class="input-row-line">
+                                <span>Categoría:</span>
+                                <select id="edit-categoria">
+                                    <option value="sala">Sala</option>
+                                    <option value="dormitorio">Dormitorio</option>
+                                    <option value="comedor">Cocina y Comedor</option>
+                                    <option value="estudio">Oficina y Estudio</option>
+                                </select>
+                            </label>
+                            <label class="input-row-line"><span>Dimensiones:</span><input type="text" id="edit-dimensiones" /></label>
+                            <label class="input-row-line"><span>Materiales:</span><input type="text" id="edit-materiales" /></label>
+                            <label class="input-row-line"><span>Descripción:</span><input type="text" id="edit-descripcion" /></label>
+                            <label class="input-row-line"><span>Precio:</span><input type="number" id="edit-precio" min="0" /></label>
+                            <label class="input-row-line"><span>Cantidad:</span><input type="number" id="edit-cantidad" min="0" /></label>
                         </div>
-                        <button class="btn-action-form" type="button">Borrar producto</button>
+                        <button class="btn-action-form" id="btn-delete-product" type="button">Borrar producto</button>
                     </div>
                 </div>
             </div>
@@ -346,5 +481,6 @@
         </div>
     </main>
 
+    <script src="script.js"></script>
 </body>
 </html>

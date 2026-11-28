@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mesa De Noche
+* source:	https://sketchfab.com/3d-models/mesa-de-noche-8d7f4f0b2dcd4437a8aca51aa98db4f5
+* author:	xokok (https://sketchfab.com/xokok)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mesa De Noche" (https://sketchfab.com/3d-models/mesa-de-noche-8d7f4f0b2dcd4437a8aca51aa98db4f5) by xokok (https://sketchfab.com/xokok) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
