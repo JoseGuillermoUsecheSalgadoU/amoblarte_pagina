@@ -386,8 +386,9 @@ if (btn3d) {
     // Actualizar pestaña y botón de volver según la categoría
     document.title = `${producto.nombre} - Amoblarte`;
     const btnVolver = document.getElementById("btn-volver");
-    btnVolver.href = producto.volverUrl;
-    btnVolver.title = producto.volverTexto;
+    const destino = CONFIG_CATEGORIAS[producto.categoria] || producto;
+    btnVolver.href = destino.volverUrl;
+    btnVolver.title = destino.volverTexto;
 
     // Llenar los datos del mueble
     nombreEl.textContent = producto.nombre;
@@ -867,7 +868,18 @@ function initDropdownCategorias() {
 const MODELOS_3D = {
     "base-moderna-madera": "modelos/base_madera.glb",
     "mesa-centro": "modelos/mesa_centro/scene.gltf",
-    "mesita-clasica": "modelos/mesa_noche/scene.gltf"
+    "mesita-clasica": "modelos/mesa_noche/scene.gltf",
+    "cama-serena": "modelos/mesa_noche/cama_doble.glb",
+    "estanteria-roble": "modelos/mesa_noche/closet.glb",
+    "estanteria-clasica": "modelos/mesa_noche/closet.glb",
+    "sofa-oslo": "modelos/mesa_noche/sofa_contemporaneo.glb",
+    "sillon-nordico": "modelos/mesa_noche/Sillon_lounge.glb",
+    "sofa-verona": "modelos/mesa_noche/Sofa_modular.glb",
+    "mesa-centro-circular": "modelos/mesa_noche/Mesa_de_centro_circular.glb",
+    "mesa-comedor-6": "modelos/mesa_noche/Mesa_de_comedor.glb",
+    "silla-comedor-tapizada": "modelos/mesa_noche/silla_de_comedor.glb",
+    "escritorio-ejecutivo": "modelos/mesa_noche/escritorio_ejecutivo.glb",
+    "libreria-modular": "modelos/mesa_noche/Libreria_de_pared.glb"
 };
 
 function cargarVisualizador3D() {
