@@ -1,0 +1,145 @@
+/* Estilos de pago.html - usa la paleta de style.css */
+.pay-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 650px;
+    text-align: left;
+}
+
+.pay-card {
+    background-color: #EEDFD7;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.pay-card h2 {
+    font-family: "Georgia", serif;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+}
+
+.pay-summary-list {
+    list-style: none;
+}
+
+.pay-summary-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #C4B2A8;
+    font-size: 0.95rem;
+}
+
+.pay-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.pay-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.pay-field label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #222222;
+}
+
+.pay-field input {
+    padding: 12px;
+    border: 2px solid #6B5B52;
+    border-radius: 10px;
+    font-size: 1rem;
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.pay-field input:focus-visible,
+.btn-pay:focus-visible {
+    outline: 3px solid #005DC7;
+    outline-offset: 2px;
+}
+
+.pay-field input[aria-invalid="true"] {
+    border-color: #A00000;
+}
+
+.pay-error {
+    color: #A00000;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    min-height: 1.1em;
+}
+
+.pay-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Azul más oscuro que #7187C3 para cumplir el contraste mínimo (WAVE) */
+.btn-pay {
+    width: 100%;
+    background-color: #2F4580;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-pay:hover {
+    background-color: #223466;
+}
+
+.pay-note {
+    font-size: 0.85rem;
+    color: #333333;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.pay-success {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.pay-success .order-number {
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin: 10px 0 20px;
+}
+
+.pay-success .btn-pay {
+    display: inline-block;
+    width: auto;
+    padding: 14px 28px;
+    text-decoration: none;
+}
+
+.pay-empty {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media screen and (max-width: 600px) {
+    .pay-row {
+        grid-template-columns: 1fr;
+    }
+}
