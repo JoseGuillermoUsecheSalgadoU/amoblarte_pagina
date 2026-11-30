@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoblarte - Visualizador 3D</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Librería de Google para visualizar y rotar modelos .glb -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    <style>
+        model-viewer#visor-3d {
+            width: 100%;
+            height: 420px;
+            background-color: rgba(255, 255, 255, 0.55);
+            border-radius: 20px;
+            --poster-color: transparent;
+        }
+
+        .aviso-sin-3d {
+            display: none;
+            width: 100%;
+            height: 300px;
+            background-color: rgba(235, 218, 218, 0.7);
+            border-radius: 20px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .dimensiones-box {
+            display: none;
+            margin: 15px auto 25px auto;
+            max-width: 500px;
+            background-color: rgba(235, 218, 218, 0.85);
+            border: 1.5px solid #8fa4d0;
+            border-radius: 15px;
+            padding: 15px 20px;
+            text-align: center;
+            color: #222;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .dimensiones-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+        }
+
+        .dimensiones-box p {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1a3a7a;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar catalogo-nav">
+        <a href="inicio.html" id="viewer-back-btn" class="btn-back" title="Volver al producto">←</a>
+        
+        <a href="inicio.html" class="logo-link">
+            <div class="logo">
+                <span class="text-blue">A</span>
+                <span class="text-blue">M</span>
+                <span class="text-blue">O</span>
+                <span class="text-red">B</span>
+                <span class="text-red">L</span>
+                <span class="text-blue">A</span>
+                <span class="text-blue">R</span>
+                <span class="text-blue">T</span>
+                <span class="text-blue">E</span>
+            </div>
+        </a>
+
+        <div class="header-brand-badge">
+            <img src="logo_isotipo.png" alt="DY Diseños y Estilos" class="brand-isotipo" />
+        </div>
+    </header>
+
+    <main class="main-container">
+        <p class="hero-subtitle">
+            Aquí podrá visualizar, rotar y personalizar su mueble en 3D para que se adapte perfectamente a su hogar.
+        </p>
+
+        <section class="viewer-3d-wrapper">
+            <model-viewer
+                id="visor-3d"
+                src=""
+                alt="Visor interactivo 3D"
+                camera-controls
+                auto-rotate
+                touch-action="pan-y"
+                shadow-intensity="1">
+            </model-viewer>
+            <div id="aviso-sin-3d" class="aviso-sin-3d"></div>
+            <div class="rotation-indicator" title="Arrastra para rotar">↻</div>
+        </section>
+
+        <section class="controls-3d-grid">
+            <a href="#" class="btn-control-3d">Cambiar material</a>
+            <button id="btn-ver-dimensiones" class="btn-control-3d" type="button">Ver dimensiones</button>
+        </section>
+
+        <!-- Panel desplegable con las dimensiones del producto -->
+        <section id="panel-dimensiones" class="dimensiones-box">
+            <h3>Dimensiones del producto</h3>
+            <p id="texto-dimensiones">Cargando...</p>
+        </section>
+
+        <section class="product-actions-section">
+            <p class="similar-title" id="viewer-product-title">Cargando producto...</p>
+            <p id="viewer-product-desc" style="text-align: center; margin-bottom: 25px; color: #333;"></p>
+
+            <div class="products-grid">
+                <a href="visualizador3d.html?id=mesita-clasica" class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=85" alt="Base moderna de madera" />
+                    </div>
+                    <div class="product-info">
+                        <h3>Base moderna de madera</h3>
+                    </div>
+                </a>
+
+                <a href="visualizador3d.html?id=mesa-centro-circular" class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=85" alt="Mesa de centro" />
+                    </div>
+                    <div class="product-info">
+                        <h3>Mesa de centro</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
